@@ -52,7 +52,7 @@ document.getElementById('auth-view').hidden=true;
 document.getElementById('sign-out').hidden=true;
 document.querySelector('.demo-inner > span').textContent='Démo privée · données fictives';
 const chooser=document.createElement('select');chooser.id='demo-role';chooser.setAttribute('aria-label','Rôle de démonstration');
-for(const [value,label] of [['pro','Pro'],['pro2','Pro 2 (Alex)'],['particulier','Particulier'],['admin','Administration']])chooser.add(new Option(label,value,false,value===role));
+for(const [value,label] of [['pro','Espace professionnel — Camille'],['pro2','Espace professionnel — Alex'],['particulier','Espace particulier'],['admin','Administration Li.La']])chooser.add(new Option(label,value,false,value===role));
 chooser.onchange=()=>{location.href=location.pathname+'?role='+chooser.value+'#/'+({pro:'',pro2:'',particulier:'particulier/bienvenue',admin:'administration'})[chooser.value]};
 document.querySelector('.demo-inner').append(chooser);
 const notice=document.createElement('small');notice.className='demo-fiction';notice.textContent='Démo • données et échanges fictifs';

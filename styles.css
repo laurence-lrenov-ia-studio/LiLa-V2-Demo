@@ -1120,3 +1120,37 @@ body.sidebar-collapsed .nav-disabled>span,body.sidebar-collapsed .nav-disabled s
  .desktop-home .bento .home-icon{width:20px;height:20px;border-radius:7px}
  .desktop-home .bento .home-text strong{font-size:15px}
 }
+
+:root{--demo-safe-top:env(safe-area-inset-top,0px);--demo-safe-bottom:env(safe-area-inset-bottom,0px)}
+/* Narrow presentation refinements; the existing Li.La symbol, gradient and navigation are preserved. */
+.brand>strong,.sidebar-brand strong{font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:700;letter-spacing:-.045em}
+.tool-official{width:36px;height:36px;background:transparent;border:0;box-shadow:none;flex:none}
+.tool-official img{width:100%;height:100%;object-fit:contain;display:block}
+.tool-label-spacer{display:none}.tool-row>.tool-label-spacer{display:block;width:32px;height:1px}
+.tools-brand-note{font-size:10px;line-height:1.4;color:var(--muted);margin:8px 0 0}
+@media(max-width:600px){
+ #demo-role{width:190px;font-size:10.5px}.linda-demo .demo-fiction{max-width:108px}
+ .desktop-home .bento{grid-template-rows:repeat(2,clamp(98px,24.5vw,112px))}
+ .desktop-home .bento>.home-card{padding:9px}
+ .property-card .card-media{min-height:150px}.property-card .card-body{padding:14px}
+ .search-card,.request-card{padding:16px}
+ .brand #brand-space{display:none}
+}
+@media(max-width:350px){.desktop-home .bento{grid-template-rows:repeat(2,84px)}.desktop-home .bento>.home-card{padding:7px}}
+@media(max-width:860px){
+ .sidebar{height:100dvh;max-height:100dvh;overflow:hidden;padding-top:calc(22px + var(--demo-safe-top));padding-bottom:calc(14px + var(--demo-safe-bottom))}
+ .sidebar-head{flex:0 0 auto}.sidebar-bottom{flex:0 0 auto}
+ .sidebar .main-nav{flex:1 1 0;min-height:44px;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-gutter:stable}
+ .sidebar-mascot{flex:0 0 auto}
+ body.demo-scroll-locked,body.demo-scroll-locked.compact-home{position:fixed;width:100%;overflow:hidden;overscroll-behavior:none}
+}
+@media(max-width:860px) and (max-height:540px){
+ .sidebar-mascot{height:54px;width:90px}
+ .sidebar-bottom{padding-top:5px}.sidebar-account{padding-top:5px;padding-bottom:0}
+ .sidebar-head{padding-bottom:20px}
+}
+@media(max-width:860px) and (max-height:400px){
+ .sidebar-mascot{height:36px;width:66px}
+ .sidebar{padding-top:calc(12px + var(--demo-safe-top));padding-bottom:calc(6px + var(--demo-safe-bottom))}
+ .sidebar-head{padding-top:12px;padding-bottom:16px;margin-top:-12px}
+}

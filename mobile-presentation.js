@@ -43,3 +43,19 @@ function arrangeMobileHome(){
  }
 }
 new MutationObserver(arrangeMobileHome).observe(document.getElementById('view'),{childList:true,subtree:true});mobileHomeMedia.addEventListener('change',arrangeMobileHome);arrangeMobileHome();
+
+// Display names and background scroll only: no role, business state or links are changed.
+function harmonizeDemoSpace(){
+ const role=window.lilaIdentity?.role;if(!role)return;
+ const label={pro:'Espace professionnel',particulier:'Espace particulier',admin:'Administration Li.La'}[role];
+ for(const selector of ['#brand-space','.sidebar-brand small','.sidebar-account small','.demo-inner>span']){const el=document.querySelector(selector);if(el&&el.textContent!==label)el.textContent=label;if(el&&el.title!==label)el.title=label;}
+ for(const selector of ['.brand','.sidebar-brand']){const el=document.querySelector(selector);const name='Li.La — '+label+' — Accueil';if(el&&el.getAttribute('aria-label')!==name)el.setAttribute('aria-label',name);}
+}
+new MutationObserver(harmonizeDemoSpace).observe(document.body,{childList:true,subtree:true});harmonizeDemoSpace();
+let lockedDemoScroll=null,lockedDemoHash=null;
+function syncDemoDrawerLock(){
+ const open=document.body.classList.contains('nav-open')&&matchMedia('(max-width:860px)').matches;
+ if(open&&lockedDemoScroll===null){lockedDemoScroll=window.scrollY;lockedDemoHash=location.hash;document.body.style.top=-lockedDemoScroll+'px';document.body.classList.add('demo-scroll-locked');document.querySelector('.app-main')?.setAttribute('inert','');document.getElementById('sidebar')?.setAttribute('aria-modal','true');document.getElementById('sidebar')?.setAttribute('role','dialog');}
+ if(!open&&lockedDemoScroll!==null){const y=lockedDemoScroll;lockedDemoScroll=null;document.body.classList.remove('demo-scroll-locked');document.body.style.top='';document.querySelector('.app-main')?.removeAttribute('inert');document.getElementById('sidebar')?.removeAttribute('aria-modal');document.getElementById('sidebar')?.removeAttribute('role');const navigated=location.hash!==lockedDemoHash;lockedDemoHash=null;window.scrollTo(0,navigated?0:y);if(navigated)document.getElementById('view')?.focus({preventScroll:true});else document.getElementById('menu-toggle')?.focus({preventScroll:true});}
+}
+new MutationObserver(syncDemoDrawerLock).observe(document.body,{attributes:true,attributeFilter:['class']});matchMedia('(max-width:860px)').addEventListener('change',syncDemoDrawerLock);
