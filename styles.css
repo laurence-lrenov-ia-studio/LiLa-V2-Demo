@@ -1072,3 +1072,51 @@ body.sidebar-collapsed .nav-disabled>span,body.sidebar-collapsed .nav-disabled s
  body.nav-open .home-mascot{visibility:hidden}
 }
 @media(max-width:350px){.brand #brand-space{display:none}}
+
+/* Phone first screen: existing photographic home, four primary cards, no sidebar changes. */
+@media(max-width:600px){
+ .linda-demo .demo-inner{padding:2px 10px;gap:6px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
+ .linda-demo .demo-fiction{grid-column:1;grid-row:1;font-size:9.5px;line-height:1.25;max-width:165px}
+ #demo-role{grid-column:2;grid-row:1;min-height:32px;height:32px;width:132px;font-size:11.5px;padding:3px 8px}
+ .brand #brand-space{display:none}
+ .brand>.home-mascot{display:block;position:static;width:26px;height:40px;object-fit:contain;flex:none;pointer-events:none;margin-left:1px;filter:drop-shadow(0 2px 3px rgba(12,34,65,.16))}
+ body.compact-home .app-main .topbar-inner{min-height:56px;padding:6px 12px;gap:8px}
+ body.compact-home .quick-add{width:44px;min-height:44px;padding:0}
+ body.compact-home .quick-add span{display:none}
+ body.compact-home .topbar-actions{gap:6px}
+ body.compact-home main{padding:4px 12px 24px}
+ .desktop-home .hero{height:180px;min-height:180px;max-height:180px;padding:16px;margin:8px 0 10px;gap:0;justify-content:center;align-items:stretch}
+ .desktop-home .hero-content{width:100%;min-width:0}
+ .desktop-home .hero .eyebrow{font-size:9.5px!important;line-height:1.35;letter-spacing:.1em}
+ .desktop-home .hero h1{font-size:clamp(26px,7.4vw,32px);line-height:1.08;margin:7px 0}
+ .desktop-home .hero-lead{font-size:12px;line-height:1.45;margin:0}
+ .desktop-home .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'hub biens' 'rech res';grid-template-rows:repeat(2,clamp(104px,26vw,120px));gap:8px}
+ .desktop-home .bento>.home-card{padding:10px;border-radius:16px;gap:3px}
+ .desktop-home .bento-notes,.desktop-home .bento-taches,.desktop-home .bento-formations{display:none}
+ .desktop-home .bento .home-icon{width:24px;height:24px;border-radius:8px}
+ .desktop-home .bento .home-icon .icon{width:15px;height:15px}
+ .desktop-home .bento .home-text{margin-top:auto}
+ .desktop-home .bento .home-text strong{font-size:16px;line-height:1.12}
+ .desktop-home .bento .home-text small{display:none}
+ .desktop-home .bento .home-count{font-size:10px;line-height:1.25;margin-top:2px;gap:3px}
+ .desktop-home .bento .home-count .icon{width:12px;height:12px}
+ .desktop-home .bento .avatar-stack{top:10px;right:10px}
+ .desktop-home .bento .avatar-stack .avatar{width:24px;height:24px;font-size:8px}
+ .mobile-home-extras{display:grid;gap:12px;margin-top:12px}
+ .mobile-home-extras .hero-stats{width:100%;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));background:#153453;border-radius:16px}
+ .mobile-home-extras .hero-stats>div{padding:8px}
+ .mobile-home-extras .hero-stats dt{font-size:8px;line-height:1.4;letter-spacing:.04em}
+ .mobile-home-extras .hero-stats dd{font-size:20px;line-height:1.2}
+ .mobile-home-extras .quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mobile-home-extras .qa{min-height:48px;font-size:12px;padding:10px;white-space:normal;justify-content:flex-start;text-align:left}
+ .demo-reset-slot{display:flex;justify-content:flex-end;padding:14px 0 0}
+ .demo-reset-slot .demo-reset{position:static;min-height:44px;padding:6px 14px;font-size:11px;background:transparent;border-color:var(--line-2);color:var(--muted)}
+}
+@media(max-width:350px){
+ .desktop-home .hero{height:160px;min-height:160px;max-height:160px;padding:12px 14px}
+ .desktop-home .hero-lead{font-size:11.5px;line-height:1.4}
+ .desktop-home .bento{grid-template-rows:repeat(2,88px)}
+ .desktop-home .bento>.home-card{padding:8px;gap:2px}
+ .desktop-home .bento .home-icon{width:20px;height:20px;border-radius:7px}
+ .desktop-home .bento .home-text strong{font-size:15px}
+}

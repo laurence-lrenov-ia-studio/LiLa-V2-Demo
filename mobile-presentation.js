@@ -24,6 +24,22 @@ document.addEventListener('keydown',event=>{
  const controls=[...document.querySelectorAll('#sidebar a[href],#sidebar button:not([disabled])')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
  const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
 });
-// Keep the supplied mascot in the clear photographic space above the home controls.
-function placeHomeMascot(){const hero=document.querySelector('.desktop-home .hero');if(!hero||hero.querySelector('.home-mascot'))return;const image=document.createElement('img');image.className='home-mascot';image.src='assets/mascotte_professionnelle_en_mouvement.png';image.alt='';image.setAttribute('aria-hidden','true');hero.append(image)}
-new MutationObserver(placeHomeMascot).observe(document.getElementById('view'),{childList:true,subtree:true});placeHomeMascot();
+// Responsive arrangement of the existing home nodes; the sidebar is untouched.
+const mobileHomeMedia=matchMedia('(max-width:600px)');
+const demoResetButton=document.querySelector('.demo-reset');
+function arrangeMobileHome(){
+ const home=document.querySelector('.desktop-home'),hero=home?.querySelector('.hero'),cards=home?.querySelector('.bento');
+ const quick=home?.querySelector('.quick-actions'),stats=home?.querySelector('.hero-stats');
+ if(mobileHomeMedia.matches){
+  const brand=document.querySelector('.brand');
+  if(brand&&!brand.querySelector('.home-mascot')){const image=document.createElement('img');image.className='home-mascot';image.src='assets/mascotte_professionnelle_en_mouvement.png';image.alt='';image.setAttribute('aria-hidden','true');brand.insertBefore(image,document.getElementById('brand-space'))}
+  if(hero&&cards){let extras=home.querySelector('.mobile-home-extras');if(!extras){extras=document.createElement('div');extras.className='mobile-home-extras';cards.after(extras)}if(stats&&stats.parentElement!==extras)extras.append(stats);if(quick&&quick.parentElement!==extras)extras.append(quick)}
+  if(demoResetButton){let slot=document.querySelector('#view>.demo-reset-slot');if(!slot){slot=document.createElement('div');slot.className='demo-reset-slot';document.getElementById('view').append(slot)}if(demoResetButton.parentElement!==slot)slot.append(demoResetButton)}
+ }else{
+  if(hero){if(quick&&quick.parentElement!==hero.querySelector('.hero-content'))hero.querySelector('.hero-content').append(quick);if(stats&&stats.parentElement!==hero)hero.append(stats)}
+  home?.querySelector('.mobile-home-extras')?.remove();
+  if(demoResetButton&&demoResetButton.parentElement!==document.querySelector('.demo-inner'))document.querySelector('.demo-inner').append(demoResetButton);
+  document.querySelector('#view>.demo-reset-slot')?.remove();
+ }
+}
+new MutationObserver(arrangeMobileHome).observe(document.getElementById('view'),{childList:true,subtree:true});mobileHomeMedia.addEventListener('change',arrangeMobileHome);arrangeMobileHome();
