@@ -1,11 +1,11 @@
 'use strict';
-// Request screens inside the existing V2 shell. All writes use server-checked RPCs.
+// Request screens inside the existing V2 shell. Standalone export: all decisions use synthetic browser-local fixtures.
 window.lilaRequests = (() => {
  let revision = 0;
  let busy = false;
  const status = { new:'Nouvelle', qualified:'Qualifiée', assigned:'En attente de réponse',
    accepted:'Acceptée', refused:'Refusée' };
- const home = { particulier:'#/particulier/brief', admin:'#/administration', pro:'#/propositions' };
+ const home = { particulier:'#/particulier/bienvenue', admin:'#/administration', pro:'#/propositions' };
  const check = ({data,error}) => { if (error) throw error; return data; };
  const client = () => window.lilaSupabase;
  const identity = () => window.lilaIdentity;
@@ -16,8 +16,9 @@ window.lilaRequests = (() => {
   const el = document.getElementById('save-status');
   if (el) { el.textContent = text; el.classList.toggle('error', error); }
  };
- const card = (row, path) => `<article class="panel request-card"><div class="row"><span class="eyebrow">Recherche · ${esc(status[row.status])}</span></div><h2>${esc(row.contact_name)}</h2><p>${esc(row.property_type)} · ${esc(row.area)} · ${esc(money(row.budget_eur))}</p><small>${esc(new Date(row.created_at).toLocaleDateString('fr-FR'))}</small><div class="actions"><a class="button primary" href="#/${path}/${esc(row.id)}">Ouvrir le dossier</a></div></article>`;
+ const card = (row, path) => `<article class="panel request-card"><div class="row"><span class="eyebrow">${window.lilaDemoKind(row)} · ${esc(status[row.status])}${identity().role==='pro'&&row.status==='assigned'&&!row.demoHistory?.at(-1)?.viewed_at?' · Non lue':''}</span></div><h2>${esc(row.contact_name)}</h2><p>${esc(row.property_type)} · ${esc(row.area)} · ${esc(money(row.budget_eur))}</p><small>${esc(new Date(row.created_at).toLocaleDateString('fr-FR'))}</small><div class="actions"><a class="button primary" href="#/${path}/${esc(row.id)}">Ouvrir le dossier</a></div></article>`;
  function nav(parts) {
+  if(window.lilaDemoNav){window.lilaDemoNav(identity().role);return;}
   const role = identity().role;
   document.querySelector('.sidebar-brand small').textContent = {particulier:'Espace particulier',admin:'Administration',pro:'Espace professionnel'}[role];
   const links = role === 'particulier'
@@ -48,6 +49,7 @@ window.lilaRequests = (() => {
   const rows = check(await query);
   const title = role==='particulier'?'Mes demandes':role==='admin'?'Administration Li.La':'Mes propositions Li.La';
   const path = role==='particulier'?'particulier/demande':role==='admin'?'demande':'proposition';
+  if(role==='admin')return window.lilaDemoAdmin(rows);
   return heading(title,role==='admin'?'Qualifier et attribuer les demandes reçues.':'') +
    (rows.length?`<div class="request-grid">${rows.map(row=>card(row,path)).join('')}</div>`:'<p class="panel empty">Aucune demande à afficher.</p>');
  }
@@ -59,6 +61,7 @@ window.lilaRequests = (() => {
   const row=check(await client().from('lila_v2_requests').select('*').eq('id',id).maybeSingle());
   if(!row)return heading('Dossier introuvable','Ce dossier ne vous est pas accessible.');
   const role=identity().role;
+  if(role==='pro'&&row.assigned_pro_user_id!==identity().userId||role==='particulier'&&row.client_user_id!==identity().userId)return heading('Dossier introuvable','Ce dossier ne vous est pas accessible.');
   let controls='';
   let sharing='';
   if(role==='admin'){
@@ -71,7 +74,7 @@ window.lilaRequests = (() => {
     controls+=`<form id="lila-assign-form" class="editor-form"><label>Professionnel destinataire<select name="pro" required><option value="">Choisir</option>${profiles.map(p=>`<option value="${esc(p.id)}">${esc([p.first_name,p.last_name].filter(Boolean).join(' ')||p.email)}</option>`).join('')}</select></label><button class="primary" type="submit">Attribuer la demande</button></form>`;
    }
    const history=check(await client().from('lila_v2_request_assignments').select('*').eq('request_id',id).order('attempt_no'));
-   controls+=`<section class="request-history"><h2>Historique des affectations</h2>${history.length?`<ol>${history.map(a=>`<li>Essai ${a.attempt_no} · ${esc(status[a.status])} · ${esc(new Date(a.assigned_at).toLocaleDateString('fr-FR'))}${a.viewed_at?' · consultée':''}</li>`).join('')}</ol>`:'<p>Aucune attribution.</p>'}</section>`;
+   controls+=`<section class="request-history"><h2>Historique des affectations</h2><p>Réception de la demande · ${esc(new Date(row.created_at).toLocaleDateString('fr-FR'))}</p>${(row.demoEvents||[]).map(e=>'<p>'+esc(e.text)+' · '+esc(new Date(e.at).toLocaleDateString('fr-FR'))+'</p>').join('')}${history.length?`<ol>${history.map(a=>`<li>Essai ${a.attempt_no} · ${a.pro_user_id==='44444444-4444-4444-8444-444444444444'?'Alex Petit':'Camille Durand'} · ${esc(status[a.status])} · ${esc(new Date(a.assigned_at).toLocaleDateString('fr-FR'))}${a.viewed_at?' · consultée':''}</li>`).join('')}</ol>`:'<p>Aucune attribution.</p>'}</section>`;
   }
   if(role==='pro'&&row.status==='assigned'){
    check(await client().rpc('lila_v2_mark_request_viewed',{p_request_id:id}));
@@ -92,7 +95,7 @@ window.lilaRequests = (() => {
    }
   }
   const back=role==='particulier'?'particulier/mes-demandes':role==='admin'?'administration':'propositions';
-  return `<div class="dossier-back"><a href="#/${back}">← Retour</a></div><section class="panel request-detail"><p class="eyebrow">Demande Recherche · ${esc(status[row.status])}</p><h1>${esc(row.contact_name)}</h1><div class="request-detail-grid"><section><h2>Projet</h2><dl><dt>Secteur</dt><dd>${esc(row.area)}</dd><dt>Budget</dt><dd>${esc(money(row.budget_eur))}</dd><dt>Type</dt><dd>${esc(row.property_type)}</dd><dt>Critères</dt><dd>${esc(row.details)}</dd></dl></section><section><h2>Coordonnées</h2><dl><dt>E-mail</dt><dd>${esc(row.contact_email)}</dd><dt>Téléphone</dt><dd>${esc(row.contact_phone||'Non renseigné')}</dd></dl></section></div>${controls}${sharing}</section>`;
+  return `<div class="dossier-back"><a href="#/${back}">← Retour</a></div><section class="panel request-detail"><p class="eyebrow">Demande ${window.lilaDemoKind(row)} · ${esc(status[row.status])}</p><h1>${esc(row.contact_name)}</h1><div class="request-detail-grid"><section><h2>Projet</h2><dl><dt>Secteur</dt><dd>${esc(row.area)}</dd><dt>Budget</dt><dd>${esc(money(row.budget_eur))}</dd><dt>Type</dt><dd>${esc(row.property_type)}</dd><dt>Critères</dt><dd>${esc(row.details)}</dd></dl></section><section><h2>Coordonnées</h2><dl><dt>E-mail</dt><dd>${esc(row.contact_email)}</dd><dt>Téléphone</dt><dd>${esc(row.contact_phone||'Non renseigné')}</dd></dl></section></div>${row.demoDetails?`<section><h2>Détails de la demande</h2><dl>${row.demoDetails.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`:''}${controls}${sharing}</section>`;
  }
  async function render() {
   if(!identity()||!client())return;
@@ -116,9 +119,9 @@ window.lilaRequests = (() => {
  async function action(fn){if(busy)return;busy=true;try{await fn();await render();}catch(error){notice(error.message||'Opération impossible.',true);}finally{busy=false;}}
  document.addEventListener('submit',event=>{
   const form=event.target;
-  if(!['lila-request-form','lila-qualify-form','lila-assign-form','lila-share-form'].includes(form.id))return;
+  if(!['live-request-form-unused','lila-qualify-form','lila-assign-form','lila-share-form'].includes(form.id))return;
   event.preventDefault();const id=route().at(-1);
-  if(form.id==='lila-request-form')action(async()=>{const data=Object.fromEntries(new FormData(form));const newId=check(await client().rpc('lila_v2_create_request',{p_contact_name:data.name,p_contact_phone:data.phone||'',p_area:data.area,p_budget_eur:Number(data.budget),p_property_type:data.type,p_details:data.details||''}));location.hash='#/particulier/demande/'+newId;});
+  if(form.id==='live-request-form-unused')action(async()=>{const data=Object.fromEntries(new FormData(form));const newId=check(await client().rpc('lila_v2_create_request',{p_contact_name:data.name,p_contact_phone:data.phone||'',p_area:data.area,p_budget_eur:Number(data.budget),p_property_type:data.type,p_details:data.details||''}));location.hash='#/particulier/demande/'+newId;});
   if(form.id==='lila-qualify-form')action(()=>client().rpc('lila_v2_qualify_request',{p_request_id:id,p_instance_id:new FormData(form).get('instance')}).then(check));
   if(form.id==='lila-assign-form')action(()=>client().rpc('lila_v2_assign_request',{p_request_id:id,p_pro_user_id:new FormData(form).get('pro')}).then(check));
   if(form.id==='lila-share-form')action(()=>client().rpc('lila_v2_share_document',{p_request_id:id,p_document_record_id:new FormData(form).get('document')}).then(check));

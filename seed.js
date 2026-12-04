@@ -7,11 +7,11 @@ const demoProperties=[
 const demoSearches=[{id:'lea-martin',agentId:'current',title:'La recherche de Léa Martin',contact:'lea',contacts:['lea'],type:'Maison',areas:['Pessac','Bordeaux'],budget:450000,bedrooms:3,outdoor:'Jardin',status:'Recherche active',opened:'2026-12-01',diffusionAuthorized:false}];
 const demoContacts=[{id:'lea',name:'Léa Martin',firstName:'Léa',lastName:'Martin',typology:'Acquéreur',phone:'0600000001',email:'lea@example.invalid',city:'Bordeaux',properties:['pessac']}];
 const demoVisitors=[{id:'lea',property:'pessac',name:'Léa Martin',status:'Intéressé',note:'La luminosité et le jardin correspondent au projet. Prévoir une seconde visite.',action:'Proposer une contre-visite',offer:null}];
-const demoDocuments=[{id:'doc-demo',property:'pessac',name:'Diagnostic fictif.txt',storagePath:'22222222-2222-4222-8222-222222222222/33333333-3333-4333-8333-333333333333/fichier-fictif',type:'DPE',date:'2026-12-02',shared:false}];
+const demoDocuments=[{id:'doc-demo',property:'pessac',name:'Diagnostic fictif.txt',storagePath:'22222222-2222-4222-8222-222222222222/33333333-3333-4333-8333-333333333333/fichier-fictif',type:'DPE',date:'2026-12-02',shared:true}];
 const demoBuyerMatches=[{property:'pessac',search:'lea-martin',status:'Favori',proposedOn:'2026-12-02'}];
 
-const demoBuyerSearch = {};
-const demoSellerSummaries = {};
+const demoBuyerSearch = {searchId:'lea-martin'};
+const demoSellerSummaries = {lea:'Retour fictif partagé : le jardin et la luminosité plaisent.'};
 const demoCalendarEvents = [];
 const demoLocation = null;
 const contactTypologies = ['Apporteur','Vendeur','Acquéreur','Prospect','Partenaire','Client signé'];
