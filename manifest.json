@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Li.La — Cockpit V2",
-  "short_name": "Li.La V2",
+  "name": "Li.La — Cockpit",
+  "short_name": "Li.La",
   "description": "Votre cockpit immobilier Li.La",
   "lang": "fr",
   "start_url": "./index.html",
