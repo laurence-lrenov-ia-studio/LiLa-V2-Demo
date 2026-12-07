@@ -1154,3 +1154,35 @@ body.sidebar-collapsed .nav-disabled>span,body.sidebar-collapsed .nav-disabled s
  .sidebar{padding-top:calc(12px + var(--demo-safe-top));padding-bottom:calc(6px + var(--demo-safe-bottom))}
  .sidebar-head{padding-top:12px;padding-bottom:16px;margin-top:-12px}
 }
+
+/* Particulier home only: keep desktop and other spaces unchanged. */
+.private-mobile-shortcuts,.private-mobile-followup{display:none}
+@media(max-width:600px){
+ #view[data-route="particulier/bienvenue"] .private-hero{min-height:0;height:auto;padding:12px 14px;margin:0 0 8px;border-radius:20px}
+ #view[data-route="particulier/bienvenue"] .private-hero .eyebrow{font-size:9px;line-height:1.3;margin:0 0 4px}
+ #view[data-route="particulier/bienvenue"] .private-hero h1{font-size:21px;line-height:1.08;margin:0 0 5px}
+ #view[data-route="particulier/bienvenue"] .private-hero .hero-lead{font-size:11.5px;line-height:1.35;margin:0}
+ .private-mobile-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+ .private-mobile-shortcut{display:flex;align-items:center;gap:8px;min-height:64px;padding:7px;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow);text-decoration:none;font-size:14px;font-weight:650;line-height:1.2}
+ .private-mobile-shortcut img{width:48px;height:48px;object-fit:cover;border-radius:10px;flex:none}
+ .private-welcome-grid{display:grid;gap:8px}
+ .private-welcome-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+ .private-welcome-card>img{width:72px;height:82px;object-fit:cover;border-radius:12px}
+ .private-welcome-card-content{min-width:0}
+ .private-welcome-card-content>.eyebrow{font-size:16px!important;line-height:1.25;margin:0 0 5px;color:var(--ink);letter-spacing:0;text-transform:none}
+ .private-welcome-card-content>h2{font-size:12px;line-height:1.25;margin:0 0 4px}
+ .private-welcome-card-content>p:not(.eyebrow){font-size:12px;line-height:1.35;margin:0 0 6px}
+ .private-welcome-card:first-child .eyebrow,.private-welcome-card:first-child .private-welcome-actions{display:none}
+ .private-mobile-followup{display:flex;align-items:center;min-height:44px;margin-top:-7px;font-size:16px;font-weight:650;text-decoration:none}
+ .private-welcome-actions{display:flex;flex-wrap:wrap;gap:5px}
+ .private-welcome-actions .button{min-height:44px;padding:7px 10px;font-size:11.5px;line-height:1.2;text-align:left;white-space:normal}
+ .private-welcome-benefits{display:grid;gap:6px;margin-top:12px;font-size:11px;line-height:1.4}
+ .private-welcome-benefits>span{display:flex;align-items:center;gap:6px}
+}
+@media(max-width:350px){
+ #view[data-route="particulier/bienvenue"] .private-hero{padding:10px 12px}
+ #view[data-route="particulier/bienvenue"] .private-hero h1{font-size:20px}
+ #view[data-route="particulier/bienvenue"] .private-hero .hero-lead{font-size:11px}
+ .private-mobile-shortcut{gap:6px;font-size:13px}.private-mobile-shortcut img{width:40px;height:44px}
+ .private-welcome-card{grid-template-columns:60px minmax(0,1fr);gap:8px;padding:9px}.private-welcome-card>img{width:60px;height:78px}
+}
